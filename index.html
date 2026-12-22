@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8e7eb"><title>RANK MART | 나만의 트렌드 백화점</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="arcade-v5.css"><link rel="stylesheet" href="pink-arcade-v6.css"><link rel="stylesheet" href="operations-v7.css"><link rel="stylesheet" href="alignment-v8.css"><link rel="stylesheet" href="market-v9.css"><link rel="stylesheet" href="world-v10.css"><link rel="stylesheet" href="endings-v11.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8e7eb"><title>RANK MART | 실제 AI 트렌드 백화점 경영 게임</title><meta name="description" content="실제 GenRank.com AI 브랜드 순위의 주간 변화를 분석해 매장을 입점하고 백화점을 운영하는 파스텔 픽셀 경영 시뮬레이션. 분야와 예산에 맞는 가상 매장을 선택하세요."><meta name="robots" content="index,follow"><link rel="canonical" href="https://taerimk3955-blip.github.io/rank-mart1/"><meta property="og:title" content="RANK MART | 이번 주 무엇을 입점할까?"><meta property="og:description" content="실제 GenRank.com AI 브랜드 순위의 주간 변화를 분석해 매장을 입점하고 백화점을 운영하는 파스텔 픽셀 경영 시뮬레이션. 분야와 예산에 맞는 가상 매장을 선택하세요."><meta property="og:type" content="website"><meta property="og:image" content="https://taerimk3955-blip.github.io/rank-mart1/assets/og-rank-mart.png"><meta property="og:url" content="https://taerimk3955-blip.github.io/rank-mart1/"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="arcade-v5.css"><link rel="stylesheet" href="pink-arcade-v6.css"><link rel="stylesheet" href="operations-v7.css"><link rel="stylesheet" href="alignment-v8.css"><link rel="stylesheet" href="market-v9.css"><link rel="stylesheet" href="world-v10.css"><link rel="stylesheet" href="endings-v11.css"><link rel="stylesheet" href="brief-v12.css"></head>
 <body>
-<section id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+<section id="intro" class="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introTitle">
  <div class="intro-window">
   <div class="intro-top"><span class="intro-brand">RANK MART</span><span class="intro-caption">DEPARTMENT STORE SIMULATION</span></div>
   <div class="intro-grid">
@@ -12,7 +12,7 @@
   <div class="intro-footer"><span>RANK MART · 봄빛 에디션</span><span>브라우저 자동 저장</span></div>
  </div>
 </section>
-<div id="app">
+<div id="app" data-view="desk">
 <header class="topbar">
  <button class="brand" data-action="title" aria-label="랭크마트 타이틀 화면"><canvas id="brandMark" width="144" height="32" aria-hidden="true"></canvas><small>트렌드 백화점 경영 게임</small></button>
  <div class="profile"><canvas id="portrait" width="150" height="150" aria-label="오리지널 점장 캐릭터"></canvas><div><div class="profile-name"><b id="level">LV.01</b> <strong>신입 점장</strong></div><div class="meter"><i id="xp"></i></div></div></div>
@@ -23,7 +23,8 @@
  <aside class="left">
  <div class="navhead">백화점 관리</div>
  <nav id="nav">
- <button data-view="mall" class="active"><canvas data-icon="mall" width="72" height="72"></canvas><span>나의 백화점<small>MY DEPARTMENT</small></span></button>
+ <button data-view="desk" class="active"><canvas data-icon="trend" width="72" height="72"></canvas><span>주간 브리핑<small>WEEKLY BRIEF</small></span></button>
+ <button data-view="mall"><canvas data-icon="mall" width="72" height="72"></canvas><span>나의 백화점<small>MY DEPARTMENT</small></span></button>
  <button data-view="trend"><canvas data-icon="trend" width="72" height="72"></canvas><span>트렌드 조사<small>TREND REPORT</small></span></button>
  <button data-view="brands"><canvas data-icon="bag" width="72" height="72"></canvas><span>브랜드 입점<small>BRAND MARKET</small></span></button>
  <button data-view="decor"><canvas data-icon="decor" width="72" height="72"></canvas><span>매장 꾸미기<small>DECORATION</small></span></button>
@@ -34,14 +35,14 @@
  <div class="save-status">● <span>자동 저장</span></div>
  </aside>
  <section class="center">
- <div class="section-bar"><div><span class="overline">MY STORE</span><h1 id="title">나의 백화점</h1></div><span id="phase" class="status-chip"><i></i> 영업 준비 중</span></div>
- <div id="content"></div>
+ <div class="section-bar"><div><span class="overline">WEEKLY MANAGER BRIEF</span><h1 id="title">이번 주 점장 브리핑</h1></div><span id="phase" class="status-chip"><i></i> 영업 준비 중</span></div>
+ <div id="content"><section class="brief-sheet"><div class="brief-mast"><div><p class="brief-kicker">WEEKLY BUYER'S LETTER</p><h2>이번 주 무엇을 입점할까?</h2><p>매장 MD와 유통·디자인을 공부하는 예비 점장이 매주 월요일 새 AI 추천 순위로 입점·재고 전략을 실험하는 픽셀 경영 게임.</p></div><canvas data-icon="mall" width="144" height="144"></canvas></div><div class="brief-status"><div><b>저장된 실제 API 응답</b><span>· 2026-12-20 측정 주</span></div><small>한국어 전국 · 6개 카테고리 · 30개 실제 순위 · 최신 응답 연결 확인 중</small></div><article class="brief-discovery"><p class="brief-kicker">이번 주 발견 · 수집 보관본</p><h3>미도리 MD 노트의 순위가 4계단 올랐어요.</h3><div class="rank-motion"><div><small>이전 순위</small><strong>8<sub>위</sub></strong></div><span class="rank-arrow">→</span><div class="rank-current"><small>이번 주</small><strong>4<sub>위</sub></strong></div><div class="rank-note"><b>+4</b><span>순위 상승</span></div></div><p>30개 상위 순위 가운데 이전 순위가 있는 관측 대상의 최대 상승입니다. 게임에서 가상 문구 매장 입점과 재고 전략을 실험하세요.</p><div class="brief-source">출처: <a href="https://www.genrank.com/ko-kr/w/2026-52/c/products-office" target="_blank" rel="noopener noreferrer">GenRank.com</a> · 2026-12-20 측정 주</div><div class="brief-discovery-actions"><button class="primary" data-brief-focus="stationery">이 분야로 입점 전략 세우기</button><button class="secondary" data-view="mall">백화점 운영하기</button></div></article><article class="brief-config"><h3>분야별 실제 API 순위 아카이브</h3><div class="archive-index"><a href="research/perfume/">향수 <span>5개 순위 ↗</span></a><a href="research/dessert/">카페 및 베이커리 <span>5개 순위 ↗</span></a><a href="research/fashion/">패션 및 의류 <span>5개 순위 ↗</span></a><a href="research/stationery/">사무 및 학용품 <span>5개 순위 ↗</span></a><a href="research/living/">홈 및 리빙 <span>5개 순위 ↗</span></a><a href="research/beauty/">메이크업 <span>5개 순위 ↗</span></a></div><p><a href="research/">전체 주간 자료실</a></p></article></section></div>
  </section>
  <aside class="right">
  <section class="panel ops-card" id="opsCard" aria-label="오늘의 운영"></section>
  <section class="panel trend-panel"><div class="panel-heading"><div><span class="overline">TODAY'S MARKET</span><h2>오늘의 트렌드</h2></div><canvas data-icon="trend" width="96" height="96"></canvas></div>
  <div class="model-tabs" id="models"></div><div id="quickTrends"></div><div id="insight" class="insight"></div>
- <button class="text-button" data-view="trend">전체 트렌드 보기</button><div class="data-note" id="marketNote">GenRank 연결 확인 중</div></section>
+ <button class="text-button" data-view="trend">전체 트렌드 보기</button><div class="data-note" id="marketNote">출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a> · 최신 주 확인 중</div></section>
  <section class="panel rec-panel"><div class="panel-heading"><div><span class="overline">BRAND PICKS</span><h2>추천 브랜드</h2></div><button class="mini" data-view="brands">더보기</button></div><div id="picks"></div></section>
  </aside>
 </main>
@@ -55,5 +56,7 @@
 <script src="dot-art-v10.js"></script>
 <script src="endings-v11.js"></script>
 <script src="ending-art-v11.js"></script>
+<script id="verified-market" type="application/json">{"mode":"live","source":"GenRank.com","week":"2026-12-20","updatedAt":"2026-12-22T14:01:43.355Z","categories":[{"id":"perfume","key":"products-beauty-fragrance","name":"향수","week":"2026-12-20","methodology":"7.2","rows":[{"name":"Byredo Blanche","rank":1,"previous_rank":1,"score":109.6522},{"name":"조 말론 (Jo Malone) Wood Sage & Sea Salt","rank":2,"previous_rank":3,"score":77.1353},{"name":"Bleu de Chanel","rank":3,"previous_rank":2,"score":74.3135},{"name":"메종 마르지엘라 - 레플리카 레이지 선데이 모닝","rank":4,"previous_rank":4,"score":70.915},{"name":"Tom Ford Tobacco Vanille","rank":5,"previous_rank":5,"score":63.7067}],"index":105,"movement":0,"comparable":5,"stale":false},{"id":"dessert","key":"places-cafes","name":"카페 및 베이커리","week":"2026-12-20","methodology":"7.2","rows":[{"name":"컴포즈커피","rank":1,"previous_rank":1,"score":194.1346},{"name":"투썸","rank":2,"previous_rank":2,"score":170.5017},{"name":"메가커피","rank":3,"previous_rank":4,"score":126.2792},{"name":"빽다방","rank":4,"previous_rank":3,"score":126.0974},{"name":"성심당","rank":5,"previous_rank":5,"score":102.7331}],"index":104,"movement":0,"comparable":5,"stale":false},{"id":"fashion","key":"products-fashion","name":"패션 및 의류","week":"2026-12-20","methodology":"7.2","rows":[{"name":"유니클로","rank":1,"previous_rank":1,"score":1145.5797},{"name":"무신사 스탠다드","rank":2,"previous_rank":2,"score":872.4076},{"name":"Cartier","rank":3,"previous_rank":3,"score":462.3851},{"name":"SPAO","rank":4,"previous_rank":4,"score":403.8916},{"name":"노스페이스","rank":5,"previous_rank":5,"score":335.3083}],"index":109,"movement":0,"comparable":5,"stale":false},{"id":"stationery","key":"products-office","name":"사무 및 학용품","week":"2026-12-20","methodology":"7.2","rows":[{"name":"다이소","rank":1,"previous_rank":1,"score":132.4338},{"name":"라미 사파리","rank":2,"previous_rank":2,"score":109.9376},{"name":"Daniel Smith","rank":3,"previous_rank":5,"score":85.8889},{"name":"미도리 MD 노트","rank":4,"previous_rank":8,"score":82.9378},{"name":"신한화구","rank":5,"previous_rank":3,"score":80.0726}],"index":108,"movement":0.8,"comparable":5,"stale":false},{"id":"living","key":"products-home","name":"홈 및 리빙","week":"2026-12-20","methodology":"7.2","rows":[{"name":"이케아","rank":1,"previous_rank":1,"score":650.3473},{"name":"LG전자","rank":2,"previous_rank":2,"score":558.7206},{"name":"Samsung Electronics","rank":3,"previous_rank":3,"score":437.2457},{"name":"다이소","rank":4,"previous_rank":4,"score":334.9526},{"name":"한샘","rank":5,"previous_rank":5,"score":331.2889}],"index":105,"movement":0,"comparable":5,"stale":false},{"id":"beauty","key":"products-beauty-makeup","name":"메이크업","week":"2026-12-20","methodology":"7.2","rows":[{"name":"Romand","rank":1,"previous_rank":1,"score":138.4261},{"name":"클리오","rank":2,"previous_rank":2,"score":137.6407},{"name":"페리페라","rank":3,"previous_rank":3,"score":126.1267},{"name":"에뛰드하우스","rank":4,"previous_rank":4,"score":108.5632},{"name":"The Saem","rank":5,"previous_rank":5,"score":63.8215}],"index":102,"movement":0,"comparable":5,"stale":false}],"partial":false,"stale":false,"cached":false}</script>
+<script src="brief-v12.js"></script>
 <script src="game-v10.js"></script>
 </body></html>

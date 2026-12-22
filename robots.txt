@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taerimk3955-blip.github.io/rank-mart1/sitemap.xml
