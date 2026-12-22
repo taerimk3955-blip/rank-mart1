@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8e7eb"><title>RANK MART | 나만의 트렌드 백화점</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="arcade-v5.css"><link rel="stylesheet" href="pink-arcade-v6.css"><link rel="stylesheet" href="operations-v7.css"><link rel="stylesheet" href="alignment-v8.css"><link rel="stylesheet" href="market-v9.css"><link rel="stylesheet" href="world-v10.css"><link rel="stylesheet" href="endings-v11.css"></head>
+<body>
+<section id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+ <div class="intro-window">
+  <div class="intro-top"><span class="intro-brand">RANK MART</span><span class="intro-caption">DEPARTMENT STORE SIMULATION</span></div>
+  <div class="intro-grid">
+   <div class="intro-art"><canvas id="introArt" width="432" height="288" aria-label="파스텔 핑크빛 도트 백화점 입구"></canvas><div class="intro-art-caption"><span id="introCaption">본사 · 발령 통지</span><span id="introClock">08:30</span></div></div>
+   <div class="intro-copy"><canvas id="introMark" width="144" height="32" aria-hidden="true"></canvas><p class="intro-kicker" id="storyKicker">PROLOGUE · 인사 발령</p><h1 id="introTitle">새로운 발령이 도착했어요.</h1><div class="intro-rule"></div><div class="story-dialog"><span id="introSpeaker">본사 인사팀</span><p id="introLine"></p></div><div class="story-progress"><span id="introSave" class="intro-save"></span><div id="storySteps"></div></div><button class="intro-start centered-action" id="introStart"><canvas data-icon="bag" width="72" height="72"></canvas><span>발령장을 받다<small>CONTINUE</small></span></button><div class="story-links"><button id="introBack" class="intro-help" hidden>이전 장면</button><button id="introSkip" class="intro-help">인트로 건너뛰기</button><button id="introHelp" class="intro-help">게임 방법</button></div></div>
+  </div>
+  <div class="intro-footer"><span>RANK MART · 봄빛 에디션</span><span>브라우저 자동 저장</span></div>
+ </div>
+</section>
+<div id="app">
+<header class="topbar">
+ <button class="brand" data-action="title" aria-label="랭크마트 타이틀 화면"><canvas id="brandMark" width="144" height="32" aria-hidden="true"></canvas><small>트렌드 백화점 경영 게임</small></button>
+ <div class="profile"><canvas id="portrait" width="150" height="150" aria-label="오리지널 점장 캐릭터"></canvas><div><div class="profile-name"><b id="level">LV.01</b> <strong>신입 점장</strong></div><div class="meter"><i id="xp"></i></div></div></div>
+ <div class="topstats"><div class="stat cash"><div class="stat-label"><span class="pixelcoin" aria-hidden="true">●</span><small>운영 자금</small></div><b id="cash">₩800,000</b></div><div class="stat"><div class="stat-label"><span class="heart" aria-hidden="true">♥</span><small>인기도</small></div><b id="pop">12</b></div><div class="stat calendar"><div class="stat-label"><span class="calendar-icon" aria-hidden="true">▦</span><small id="season">봄 · 준비 중</small></div><b id="day">DAY 01</b></div></div>
+ <button id="help" class="square" title="게임 방법" aria-label="게임 방법">?</button><button id="settings" class="square" title="설정" aria-label="설정">⚙</button>
+</header>
+<main class="layout">
+ <aside class="left">
+ <div class="navhead">백화점 관리</div>
+ <nav id="nav">
+ <button data-view="mall" class="active"><canvas data-icon="mall" width="72" height="72"></canvas><span>나의 백화점<small>MY DEPARTMENT</small></span></button>
+ <button data-view="trend"><canvas data-icon="trend" width="72" height="72"></canvas><span>트렌드 조사<small>TREND REPORT</small></span></button>
+ <button data-view="brands"><canvas data-icon="bag" width="72" height="72"></canvas><span>브랜드 입점<small>BRAND MARKET</small></span></button>
+ <button data-view="decor"><canvas data-icon="decor" width="72" height="72"></canvas><span>매장 꾸미기<small>DECORATION</small></span></button>
+ <button data-view="collection"><canvas data-icon="book" width="72" height="72"></canvas><span>브랜드 도감<small>COLLECTION</small></span></button>
+ <button data-view="report"><canvas data-icon="report" width="72" height="72"></canvas><span>정산 리포트<small>DAILY REPORT</small></span></button>
+ </nav>
+ <div class="assistant-card"><div class="assistant-top"><span>매니저 로지</span><span class="online-label">ON DUTY</span></div><canvas id="mascot" width="248" height="280" aria-label="로지, 백화점 매니저 캐릭터"></canvas><div class="speech" id="speech">점장님, 어서 오세요! 오늘의 인기 상품부터 확인해 볼까요?</div></div>
+ <div class="save-status">● <span>자동 저장</span></div>
+ </aside>
+ <section class="center">
+ <div class="section-bar"><div><span class="overline">MY STORE</span><h1 id="title">나의 백화점</h1></div><span id="phase" class="status-chip"><i></i> 영업 준비 중</span></div>
+ <div id="content"></div>
+ </section>
+ <aside class="right">
+ <section class="panel ops-card" id="opsCard" aria-label="오늘의 운영"></section>
+ <section class="panel trend-panel"><div class="panel-heading"><div><span class="overline">TODAY'S MARKET</span><h2>오늘의 트렌드</h2></div><canvas data-icon="trend" width="96" height="96"></canvas></div>
+ <div class="model-tabs" id="models"></div><div id="quickTrends"></div><div id="insight" class="insight"></div>
+ <button class="text-button" data-view="trend">전체 트렌드 보기</button><div class="data-note" id="marketNote">GenRank 연결 확인 중</div></section>
+ <section class="panel rec-panel"><div class="panel-heading"><div><span class="overline">BRAND PICKS</span><h2>추천 브랜드</h2></div><button class="mini" data-view="brands">더보기</button></div><div id="picks"></div></section>
+ </aside>
+</main>
+<footer class="bottom">
+<section class="panel goals"><div class="footer-title"><span></span> 성장 목표 <small id="goal-count"></small></div><div id="goals"></div></section>
+<section class="panel footer-chart"><div class="footer-title"><span></span> <span id="chartTitle">주간 트렌드</span> <span class="subtle">수요 지수</span></div><div id="chartwrap"><canvas id="miniChart" width="440" height="132"></canvas><div id="chartLegend"></div><div id="marketBars" hidden></div></div></section>
+<section class="openpanel"><div class="openmeta"><span id="openingLabel">OPENING TIME · 10:00</span><span id="storeCount"></span></div><button id="open" class="open-button centered-action"><canvas data-icon="bag" width="108" height="108"></canvas><span><b>영업 시작!</b><small>OPEN THE MART</small></span></button><div id="openhint">상품을 준비한 뒤 오늘의 영업을 시작하세요.</div></section>
+</footer>
+</div>
+<div id="toast" role="status"></div><div id="modal" class="modal-backdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button id="modalClose" class="close" aria-label="닫기">×</button><div id="modalBody"></div></div></div>
+<script src="dot-art-v10.js"></script>
+<script src="endings-v11.js"></script>
+<script src="ending-art-v11.js"></script>
+<script src="game-v10.js"></script>
+</body></html>
